@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Starlink Data Solution registration portal">
+  <title>Starlink Data Solution | Registration</title>
+  <style>
+    :root { --navy:#102a43; --blue:#1769aa; --sky:#eaf4ff; --ink:#243b53; --muted:#627d98; --line:#d9e2ec; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#f4f8fc; }
+    header { background:linear-gradient(120deg,#102a43,#1769aa); color:white; padding:26px 18px 58px; }
+    .top { max-width:980px; margin:auto; display:flex; align-items:center; gap:12px; }
+    .mark { width:44px;height:44px;border-radius:12px;background:#fff;color:#1769aa;display:grid;place-items:center;font-weight:800;font-size:20px; }
+    .brand { font-size:20px;font-weight:700;letter-spacing:.2px; }
+    .hero { max-width:980px;margin:34px auto 0; }
+    .hero h1 { font-size:clamp(28px,5vw,42px);margin:0 0 12px;line-height:1.12; }
+    .hero p { margin:0;max-width:620px;color:#e4f1fb;font-size:16px;line-height:1.6; }
+    main { max-width:980px;margin:-32px auto 48px;padding:0 16px; }
+    .panel { background:white;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 12px 35px rgba(16,42,67,.09); }
+    .panel h2 { margin:0 0 8px;font-size:24px;color:var(--navy); }
+    .intro { margin:0 0 24px;color:var(--muted);line-height:1.5; }
+    form { display:grid;grid-template-columns:1fr 1fr;gap:17px; }
+    .field { display:flex;flex-direction:column;gap:7px; }
+    .wide { grid-column:1/-1; }
+    label { font-weight:700;font-size:14px; }
+    input,select,textarea { width:100%;padding:13px 12px;border:1px solid #bcccdc;border-radius:9px;font:inherit;color:var(--ink);background:white; }
+    input:focus,select:focus,textarea:focus { outline:3px solid #d6eaff;border-color:var(--blue); }
+    .hint { color:var(--muted);font-size:12px;line-height:1.45; }
+    button { grid-column:1/-1;border:0;border-radius:10px;background:var(--blue);color:white;padding:15px 18px;font-size:16px;font-weight:700;cursor:pointer; }
+    button:hover { background:#12558b; }
+    .notice { display:none;margin-top:16px;padding:13px;border-radius:9px;background:#fff4e5;color:#7c4a03;line-height:1.5;font-size:14px; }
+    footer { text-align:center;color:var(--muted);font-size:13px;padding:0 16px 28px; }
+    @media(max-width:640px) { form{grid-template-columns:1fr}.wide,button{grid-column:auto}.panel{padding:20px}.hero{margin-top:28px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="mark">SD</div>
+      <div class="brand">Starlink Data Solution</div>
+    </div>
+    <section class="hero">
+      <h1>Welcome to our registration portal</h1>
+      <p>Use the form below to provide your contact details and register your interest in our services.</p>
+    </section>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Personal registration</h2>
+      <p class="intro">Please enter accurate details in the required fields.</p>
+      <form id="registrationForm">
+        <div class="field wide">
+          <label for="fullName">Full name *</label>
+          <input id="fullName" name="fullName" autocomplete="name" required maxlength="100" placeholder="Enter your full name">
+        </div>
+        <div class="field">
+          <label for="phone">Phone number *</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="25" placeholder="e.g. 07XXXXXXXX">
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="county">County *</label>
+          <select id="county" name="county" required>
+            <option value="">Select your county</option>
+            <option value="Baringo">Baringo</option><option value="Bomet">Bomet</option>
+            <option value="Bungoma">Bungoma</option><option value="Busia">Busia</option>
+            <option value="Elgeyo-Marakwet">Elgeyo-Marakwet</option><option value="Embu">Embu</option>
+            <option value="Garissa">Garissa</option><option value="Homa Bay">Homa Bay</option>
+            <option value="Isiolo">Isiolo</option><option value="Kajiado">Kajiado</option>
+            <option value="Kakamega">Kakamega</option><option value="Kericho">Kericho</option>
+            <option value="Kiambu">Kiambu</option><option value="Kilifi">Kilifi</option>
+            <option value="Kirinyaga">Kirinyaga</option><option value="Kisii">Kisii</option>
+            <option value="Kisumu">Kisumu</option><option value="Kitui">Kitui</option>
+            <option value="Kwale">Kwale</option><option value="Laikipia">Laikipia</option>
+            <option value="Lamu">Lamu</option><option value="Machakos">Machakos</option>
+            <option value="Makueni">Makueni</option><option value="Mandera">Mandera</option>
+            <option value="Marsabit">Marsabit</option><option value="Meru">Meru</option>
+            <option value="Migori">Migori</option><option value="Mombasa">Mombasa</option>
+            <option value="Murang'a">Murang'a</option><option value="Nairobi">Nairobi</option>
+            <option value="Nakuru">Nakuru</option><option value="Nandi">Nandi</option>
+            <option value="Narok">Narok</option><option value="Nyamira">Nyamira</option>
+            <option value="Nyandarua">Nyandarua</option><option value="Nyeri">Nyeri</option>
+            <option value="Samburu">Samburu</option><option value="Siaya">Siaya</option>
+            <option value="Taita-Taveta">Taita-Taveta</option><option value="Tana River">Tana River</option>
+            <option value="Tharaka-Nithi">Tharaka-Nithi</option><option value="Trans Nzoia">Trans Nzoia</option>
+            <option value="Turkana">Turkana</option><option value="Uasin Gishu">Uasin Gishu</option>
+            <option value="Vihiga">Vihiga</option><option value="Wajir">Wajir</option>
+            <option value="West Pokot">West Pokot</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="town">Town / area</label>
+          <input id="town" name="town" maxlength="100" placeholder="Enter your town or area">
+        </div>
+        <div class="field wide">
+          <label for="reason">What service are you interested in?</label>
+          <textarea id="reason" name="reason" rows="3" maxlength="500" placeholder="Tell us briefly what you need (optional)"></textarea>
+        </div>
+        <div class="hint wide">Only provide information requested on this form. Do not enter passwords, PINs, national ID numbers or payment details.</div>
+        <button type="submit">Submit registration</button>
+      </form>
+      <div class="notice" id="notice" role="status"></div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Starlink Data Solution. All rights reserved.</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const notice = document.getElementById('notice');
+      notice.style.display = 'block';
+      notice.textContent = 'This is the design preview. Your details have NOT been sent or saved. The portal needs a secure form-processing service before accepting real registrations.';
+    });
+  </script>
+</body>
+</html>
