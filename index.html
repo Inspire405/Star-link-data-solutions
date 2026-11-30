@@ -110,12 +110,45 @@
   <footer>© <span id="year"></span> Starlink Data Solution. All rights reserved.</footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('registrationForm').addEventListener('submit', function(event) {
-      event.preventDefault();
-      const notice = document.getElementById('notice');
-      notice.style.display = 'block';
-      notice.textContent = 'This is the design preview. Your details have NOT been sent or saved. The portal needs a secure form-processing service before accepting real registrations.';
+    document.getElementById('registrationForm').addEventListener('submit
+document.getElementById('registrationForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const notice = document.getElementById('notice');
+  const button = form.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+  button.textContent = 'Submitting...';
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  try {
+    const response = await fetch('https://java-5efo.onrender.com/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
     });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.message || 'Registration failed.');
+    }
+
+    notice.style.display = 'block';
+    notice.textContent = 'Registration received successfully!';
+    form.reset();
+
+  } catch (error) {
+    notice.style.display = 'block';
+    notice.textContent = error.message || 'Please try again later.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Submit registration';
+  }
+});
+
   </script>
 </body>
 </html>
